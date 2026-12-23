@@ -1,0 +1,9 @@
+import { Camera, Mail, MapPin, Phone, ShieldCheck, UserRound } from 'lucide-react'
+
+export function ProfileView() {
+  return <section className="content"><div className="feature-heading"><div><p className="section-kicker">ACCOUNT</p><h2>Profile & Settings</h2><p className="feature-description">Manage your personal information and account preferences.</p></div><button className="primary-button">Save changes</button></div>
+    <div className="profile-layout"><aside className="profile-card"><div className="profile-cover"/><div className="large-avatar">SC<button aria-label="Upload profile photo"><Camera size={14}/></button></div><h3>Sokha Chan</h3><p>Student · ST-2024-018</p><span className="profile-status"><i/> Active account</span><div className="profile-links"><button className="active"><UserRound size={16}/>Personal information</button><button><ShieldCheck size={16}/>Security</button><button><Mail size={16}/>Notifications</button></div></aside>
+      <article className="profile-form-card"><h3>Personal information</h3><p>Keep your information accurate and up to date.</p><div className="form-grid"><label>First name<input defaultValue="Sokha"/></label><label>Last name<input defaultValue="Chan"/></label><label>Email address<div className="inline-field"><Mail size={15}/><input defaultValue="student@kit.edu.kh"/></div></label><label>Phone number<div className="inline-field"><Phone size={15}/><input defaultValue="+855 12 345 678"/></div></label><label className="full-field">Address<div className="inline-field"><MapPin size={15}/><input defaultValue="Phnom Penh, Cambodia"/></div></label><label>Date of birth<input type="date" defaultValue="2005-04-18"/></label><label>Nationality<select defaultValue="Cambodian"><option>Cambodian</option><option>International</option></select></label></div></article>
+    </div>
+  </section>
+}

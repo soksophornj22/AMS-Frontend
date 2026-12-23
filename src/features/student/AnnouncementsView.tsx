@@ -1,0 +1,9 @@
+import { Bell, ChevronRight, Megaphone, Pin } from 'lucide-react'
+
+const announcements=[
+ {title:'Midterm Examination Schedule',category:'Academic',date:'12 January 2027',pinned:true,body:'The midterm examination timetable for Semester 1 has been published. Please review your room assignments and time slots.'},
+ {title:'Campus Library Maintenance',category:'Notice',date:'10 January 2027',pinned:false,body:'The central library will undergo scheduled maintenance on Saturday from 08:00 to 12:00.'},
+ {title:'Student Feedback Survey',category:'Survey',date:'08 January 2027',pinned:false,body:'Complete the semester course feedback survey before the closing date.'},
+]
+
+export function AnnouncementsView(){return <section className="content"><div className="feature-heading"><div><p className="section-kicker">INFORMATION</p><h2>Announcements</h2><p className="feature-description">Official updates and notices for the academic community.</p></div><button className="filter-button"><Bell size={16}/> Mark all as read</button></div><div className="announcement-layout"><div className="announcement-list">{announcements.map((item,index)=><article className="announcement-card" key={item.title}><div className="announcement-icon"><Megaphone size={18}/></div><div className="announcement-copy"><div>{item.pinned&&<span className="pinned"><Pin size={10}/> Pinned</span>}<span className="category-pill">{item.category}</span></div><h3>{item.title}</h3><p>{item.body}</p><small>{item.date}</small></div>{index===0&&<span className="unread-dot"/>}<ChevronRight size={17} className="announcement-arrow"/></article>)}</div><aside className="announcement-side"><h3>Filters</h3><button className="active">All announcements <b>3</b></button><button>Academic <b>1</b></button><button>Notice <b>1</b></button><button>Survey <b>1</b></button></aside></div></section>}
